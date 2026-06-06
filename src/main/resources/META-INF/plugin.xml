@@ -1,0 +1,81 @@
+<idea-plugin>
+
+    <id>com.vishal.formatter</id>
+
+    <name>JSON XML Formatter</name>
+
+    <vendor email="codewithweshall@gmail.com">
+        Vishal
+    </vendor>
+
+    <description>
+        Formats JSON and XML
+    </description>
+
+    <depends>
+        com.intellij.modules.platform
+    </depends>
+
+    <actions>
+
+        <!-- JSON -->
+
+        <action
+                id="JsonFormatterAction"
+                class="com.vishal.formatter.JsonFormatterAction"
+                text="Format JSON"
+                description="Formats JSON">
+
+            <add-to-group
+                    group-id="ToolsMenu"
+                    anchor="last"/>
+            <add-to-group
+                    group-id="EditorPopupMenu"
+                    anchor="last"/>
+
+            <keyboard-shortcut
+                    keymap="$default"
+                    first-keystroke="ctrl alt j"/>
+        </action>
+
+        <!-- XML -->
+
+        <action
+                id="XmlFormatterAction"
+                class="com.vishal.formatter.XmlFormatterAction"
+                text="Format XML"
+                description="Formats XML">
+
+            <add-to-group
+                    group-id="ToolsMenu"
+                    anchor="last"/>
+            <add-to-group
+                    group-id="EditorPopupMenu"
+                    anchor="last"/>
+            <keyboard-shortcut
+                    keymap="$default"
+                    first-keystroke="ctrl alt x"/>
+        </action>
+
+        <!-- YAML/YML -->
+
+        <action
+                id="YmlFormatterAction"
+                class="com.vishal.formatter.YmlFormatterAction"
+                text="Format YAML"
+                description="Formats YAML/YML">
+
+            <add-to-group
+                    group-id="ToolsMenu"
+                    anchor="last"/>
+            <add-to-group
+                    group-id="EditorPopupMenu"
+                    anchor="last"/>
+            <keyboard-shortcut
+                    keymap="$default"
+                    first-keystroke="ctrl alt y"/>
+        </action>
+
+    </actions>
+
+</idea-plugin>
