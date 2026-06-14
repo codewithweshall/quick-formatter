@@ -1,4 +1,4 @@
-package com.vishal.formatter;
+package com.vishal.formatter.utils;
 
 public class FormatterUtility {
 

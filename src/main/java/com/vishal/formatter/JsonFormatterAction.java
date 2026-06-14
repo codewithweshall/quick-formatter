@@ -11,13 +11,10 @@ import com.intellij.openapi.actionSystem.AnActionEvent;
 import com.intellij.openapi.actionSystem.CommonDataKeys;
 
 import com.intellij.openapi.command.WriteCommandAction;
-import com.intellij.openapi.editor.Document;
 import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
 import com.intellij.openapi.ui.Messages;
-import com.intellij.openapi.vfs.VirtualFile;
 
-import static com.vishal.formatter.FormatterUtility.getErrorMessage;
+import static com.vishal.formatter.utils.FormatterUtility.getErrorMessage;
 
 /**
  * Action to format JSON content with proper indentation.

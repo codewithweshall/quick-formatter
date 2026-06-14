@@ -1,4 +1,4 @@
-package com.vishal.formatter;
+package com.vishal.formatter.yml;
 
 import com.intellij.openapi.actionSystem.AnAction;
 import com.intellij.openapi.actionSystem.AnActionEvent;
@@ -6,16 +6,14 @@ import com.intellij.openapi.actionSystem.CommonDataKeys;
 
 import com.intellij.openapi.command.WriteCommandAction;
 import com.intellij.openapi.editor.Editor;
-import com.intellij.openapi.fileEditor.FileDocumentManager;
 import com.intellij.openapi.ui.Messages;
-import com.intellij.openapi.vfs.VirtualFile;
 
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.error.YAMLException;
 import org.yaml.snakeyaml.representer.Representer;
 import org.yaml.snakeyaml.DumperOptions;
 
-import static com.vishal.formatter.FormatterUtility.getErrorMessage;
+import static com.vishal.formatter.utils.FormatterUtility.getErrorMessage;
 
 /**
  * Action to format YAML/YML content with proper indentation and structure.

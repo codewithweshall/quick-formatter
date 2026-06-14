@@ -1,4 +1,4 @@
-package com.vishal.formatter;
+package com.vishal.formatter.xml;
 
 import com.intellij.openapi.actionSystem.AnAction;
 import com.intellij.openapi.actionSystem.AnActionEvent;
@@ -27,7 +27,7 @@ import java.io.IOException;
 import java.io.StringReader;
 import java.io.StringWriter;
 
-import static com.vishal.formatter.FormatterUtility.getErrorMessage;
+import static com.vishal.formatter.utils.FormatterUtility.getErrorMessage;
 
 public class XmlFormatterAction extends AnAction {
 

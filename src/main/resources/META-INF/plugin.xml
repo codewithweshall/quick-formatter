@@ -1,79 +1,87 @@
 <idea-plugin>
 
     <id>com.vishal.formatter</id>
+    <name>JSON XML Formatter Pro</name>
 
-    <name>JSON XML Formatter</name>
-
-    <vendor email="codewithweshall@gmail.com">
-        Vishal
-    </vendor>
+    <vendor email="codewithweshall@gmail.com">Vishal</vendor>
 
     <description>
-        Formats JSON and XML
+        Advanced JSON/XML/YAML formatter with auto-validation on save,
+        JSON path breadcrumb navigation, POJO generator, and a dedicated
+        JSON Explorer tool window.
     </description>
 
-    <depends>
-        com.intellij.modules.platform
-    </depends>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+
+        <postStartupActivity
+                implementation="com.vishal.formatter.json.JsonValidatorStartupActivity"/>
+
+        <editorFactoryListener
+                implementation="com.vishal.formatter.json.JsonCaretEditorFactoryListener"/>
+
+        <toolWindow
+                id="JSON Explorer"
+                anchor="right"
+                secondary="false"
+                canCloseContents="false"
+                factoryClass="com.vishal.formatter.json.JsonExplorerToolWindowFactory"/>
+
+    </extensions>
 
     <actions>
 
-        <!-- JSON -->
-
+        <!-- JSON: Generate POJO -->
         <action
-                id="JsonFormatterAction"
-                class="com.vishal.formatter.JsonFormatterAction"
-                text="Format JSON"
-                description="Formats JSON">
-
-            <add-to-group
-                    group-id="ToolsMenu"
-                    anchor="last"/>
-            <add-to-group
-                    group-id="EditorPopupMenu"
-                    anchor="last"/>
-
-            <keyboard-shortcut
-                    keymap="$default"
-                    first-keystroke="ctrl alt j"/>
+                id="JsonContextMenuAction"
+                class="com.vishal.formatter.json.JsonContextMenuAction"
+                text="Generate POJO from JSON"
+                description="Generate Java or Kotlin POJO from JSON content">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
         </action>
 
-        <!-- XML -->
-
+        <!-- XML: Format -->
         <action
                 id="XmlFormatterAction"
-                class="com.vishal.formatter.XmlFormatterAction"
+                class="com.vishal.formatter.xml.XmlFormatterAction"
                 text="Format XML"
                 description="Formats XML">
-
-            <add-to-group
-                    group-id="ToolsMenu"
-                    anchor="last"/>
-            <add-to-group
-                    group-id="EditorPopupMenu"
-                    anchor="last"/>
-            <keyboard-shortcut
-                    keymap="$default"
-                    first-keystroke="ctrl alt x"/>
+            <add-to-group group-id="ToolsMenu"       anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt x"/>
         </action>
 
-        <!-- YAML/YML -->
-
+        <!-- YAML: Format -->
         <action
                 id="YmlFormatterAction"
-                class="com.vishal.formatter.YmlFormatterAction"
+                class="com.vishal.formatter.yml.YmlFormatterAction"
                 text="Format YAML"
                 description="Formats YAML/YML">
+            <add-to-group group-id="ToolsMenu"       anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt y"/>
+        </action>
 
-            <add-to-group
-                    group-id="ToolsMenu"
-                    anchor="last"/>
-            <add-to-group
-                    group-id="EditorPopupMenu"
-                    anchor="last"/>
-            <keyboard-shortcut
-                    keymap="$default"
-                    first-keystroke="ctrl alt y"/>
+        <!-- YAML → .properties conversion (visible only on .yml/.yaml files) -->
+        <action
+                id="YmlToPropertiesAction"
+                class="com.vishal.formatter.yml.YmlToPropertiesAction"
+                text="Convert YAML → .properties"
+                description="Convert YAML file to .properties format and save beside source">
+            <add-to-group group-id="ToolsMenu"       anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+
+        <!-- .properties → YAML conversion (visible only on .properties files) -->
+        <action
+                id="PropertiesToYmlAction"
+                class="com.vishal.formatter.yml.PropertiesToYmlAction"
+                text="Convert .properties → YAML"
+                description="Convert .properties file to YAML format and save beside source">
+            <add-to-group group-id="ToolsMenu"       anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
         </action>
 
     </actions>
